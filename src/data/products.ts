@@ -68,12 +68,12 @@ export const products: Product[] = [
     slug: "karcismu",
     name: "KarcisMu",
     tagline: karcismuTagline,
-    status: "beta",
+    status: "live",
     description:
       "Aplikasi cetak & validasi tiket masuk resmi untuk destinasi wisata, BUMDes, wahana, " +
       "kolam renang, dan pos retribusi. 100% offline-first dengan nomor seri harian otomatis, " +
       "cetak thermal Bluetooth 58/80mm, QR HMAC-SHA256, dan sinkronisasi BLE antar-HP. " +
-      "Saat ini dalam proses rilis di Google Play.",
+      "Sudah tersedia di Google Play.",
     features: [
       "Penomoran seri harian otomatis & reset tiap hari tanpa duplikasi",
       "Pemisahan komponen tarif: Harga Pokok + Pajak/Retribusi (%) + Asuransi/Jasa",
