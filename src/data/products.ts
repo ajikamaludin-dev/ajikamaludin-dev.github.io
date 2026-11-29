@@ -29,6 +29,10 @@ export const dotkasirDownloadUrl =
 export const karcismuTagline =
   "Cetak karcis resmi secepat kasir, terlacak seri demi seri, aman tanpa sinyal.";
 
+/** Tujuan CTA download KarcisMu — Google Play Store. */
+export const karcismuDownloadUrl =
+  "https://play.google.com/store/apps/details?id=id.ajikamaludin.karcismu";
+
 /**
  * Produk = sesuatu yang dipakai orang lain secara nyata.
  * Project/demo yang bukan produk masuk ke `src/content/projects/`.
@@ -78,7 +82,10 @@ export const products: Product[] = [
       "Gate Scanner opsional (same-day re-entry & single-entry) + BLE Sync antar-HP",
       "Laporan resmi & ekspor Excel (.xlsx) / PDF + Backup lokal (.backup)",
     ],
-    links: [{ label: "Kenali KarcisMu", url: "/karcismu/" }],
+    links: [
+      { label: "Kenali KarcisMu", url: "/karcismu/" },
+      { label: "Download di Google Play", url: karcismuDownloadUrl },
+    ],
     stack: ["Flutter", "Dart", "SQLite", "BLE"],
   },
   {

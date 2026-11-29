@@ -5,7 +5,7 @@ import screenLoket from "../../assets/karcismu/03-loket.png";
 import screenRiwayat from "../../assets/karcismu/04-riwayat.png";
 import screenLaporan from "../../assets/karcismu/05-laporan.png";
 import logo from "../../assets/karcismu/logo.png";
-import { karcismuTagline } from "../../data/products.ts";
+import { karcismuDownloadUrl, karcismuTagline } from "../../data/products.ts";
 import { profile } from "../../data/profile.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -20,185 +20,335 @@ const softwareLd = {
   inLanguage: "id",
   description:
     "Aplikasi cetak dan validasi tiket masuk resmi Android 100% offline-first untuk destinasi wisata, BUMDes, wahana, kolam renang, dan pos retribusi.",
+  installUrl: karcismuDownloadUrl,
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "IDR",
+    url: karcismuDownloadUrl,
   },
   author: { "@type": "Person", name: profile.name, url: profile.site },
 };
 
 const cocokUntuk = [
-  "Destinasi wisata desa (BUMDes / Pokdarwis)",
-  "Kolam renang, taman rekreasi, dan wahana",
-  "Pos retribusi daerah dan parkir wisata",
-  "Event lokal dan museum",
+  "Destinasi wisata desa (BUMDes / Pokdarwis) yang butuh kontrol seri & setoran harian",
+  "Kolam renang, taman rekreasi, dan wahana dengan tarif Weekday maupun Weekend",
+  "Pos retribusi daerah, museum, dan parkir wisata di area minim sinyal",
+  "Pengelola loket yang ingin beralih dari karcis sobek manual ke cetak thermal ber-QR",
 ];
 
-const fiturUtama = [
+const langkah = [
   {
-    title: "Nomor Seri Resmi & Reset Harian",
-    body: "Format seri {KODE_LOKET}-{YYMMDD}-{0001} terbit berurutan secara atomik dan reset otomatis tiap ganti hari tanpa duplikasi.",
-  },
-  {
-    title: "Komponen Tarif Resmi",
-    body: "Pisahkan Harga Pokok, Pajak/Retribusi (%), dan Asuransi/Jasa (Rp) beserta dukungan tarif Weekday/Weekend serta kuota harian opsional.",
-  },
-  {
-    title: "Cetak Thermal 58mm/80mm & QR HMAC-SHA256",
-    body: "Cetak karcis cepat via Bluetooth ESC/POS lengkap dengan Tanggal Berlaku, rincian tarif, dan QR bertanda tangan kriptografis HMAC-SHA256.",
-  },
-  {
-    title: "Shift, Berita Acara & Sinkronisasi BLE",
-    body: "Rekap seri awal–akhir, void terkontrol dengan log audit, ekspor Excel (.xlsx) / PDF siap setor, serta pertukaran delta tiket antar-HP lewat BLE tanpa internet.",
-  },
-];
-
-const screens = [
-  {
+    title: "Pilih tiket, terima pembayaran",
+    body: "Pilih jenis tiket di loket (mode keranjang atau 1-tap), hitung kembalian tunai otomatis, atau tampilkan QRIS statis lokasi langsung di layar.",
     image: screenLoket,
     alt: "Layar Loket Penjualan KarcisMu: kartu tiket Dewasa (DWS) Rp 10.000 dengan mode tarif Weekend aktif.",
-    caption: "Loket Penjualan: pilih jenis tiket & cetak cepat",
   },
   {
+    title: "Seri terbit urut & terkawal",
+    body: "Nomor seri {KODE_LOKET}-{YYMMDD}-{0001} terbit berurutan dan reset otomatis tiap ganti hari. Cetak ulang berlabel dan void tercatat di log audit.",
     image: screenRiwayat,
     alt: "Layar Riwayat Karcis KarcisMu menampilkan nomor seri KRC-261129-0001 sampai KRC-261129-0007 dan filter status Semua, Aktif, Terpakai, Void.",
-    caption: "Riwayat Karcis: telusuri seri, status, reprint & void",
   },
   {
+    title: "Laporan resmi siap setor",
+    body: "Rekap otomatis Pokok Tiket, Pajak/Retribusi, dan Asuransi/Jasa per shift atau rentang tanggal, lalu ekspor ke Excel (.xlsx) dan Bagikan PDF.",
     image: screenLaporan,
     alt: "Layar Laporan Resmi KarcisMu menampilkan rekap Karcis Terbit, Karcis Void, Pokok Tiket, Pajak/Retribusi, Asuransi/Jasa, serta tombol Excel dan Bagikan PDF.",
-    caption: "Laporan Resmi: rekap komponen tarif & ekspor Excel/PDF",
   },
   {
+    title: "Printer thermal 58 / 80 mm",
+    body: "Hubungkan printer thermal Bluetooth ESC/POS sekali di awal, pilih lebar kertas 58 mm atau 80 mm, dan aktifkan cetak otomatis setelah pembayaran.",
     image: screenPrinter,
     alt: "Layar Pengaturan Printer Thermal Bluetooth KarcisMu dengan pilihan kertas 58 mm dan 80 mm serta tombol Test Cetak Printer.",
-    caption: "Pengaturan Printer: koneksi Bluetooth 58 mm / 80 mm",
+  },
+];
+
+const manfaat = [
+  {
+    title: "Nomor seri harian otomatis",
+    body: "Format {KODE_LOKET}-{YYMMDD}-{0001} ter-increment atomik dalam transaksi database lokal dan reset otomatis tiap ganti hari tanpa duplikasi.",
+  },
+  {
+    title: "Komponen tarif resmi terpisah",
+    body: "Atur Harga Pokok, Pajak/Retribusi (%), dan Asuransi/Jasa (Rp) beserta dukungan tarif Weekday/Weekend dan kuota harian opsional.",
+  },
+  {
+    title: "Cetak thermal & QR HMAC-SHA256",
+    body: "Karcis tercetak lengkap dengan Tanggal Berlaku, rincian tarif, klausul resmi, dan kode QR bertanda tangan kriptografis yang dapat divalidasi offline.",
+  },
+  {
+    title: "Shift & Berita Acara Setoran",
+    body: "Buka shift cukup pilih nama petugas. Tutup shift langsung merekap seri awal–akhir, void, rincian tunai vs non-tunai, serta selisih kas.",
+  },
+  {
+    title: "Gate Scanner & Sinkronisasi BLE",
+    body: "Validasi QR di pintu masuk (mode same-day re-entry atau single-entry) dan tukar delta tiket antar-HP lokasi yang sama lewat Bluetooth Low Energy tanpa internet.",
+  },
+  {
+    title: "Ekspor Excel/PDF & backup lokal",
+    body: "Rekap harian hingga custom siap setor dalam format Excel (.xlsx) dan PDF, ditambah fitur cadangkan/pulihkan database lokal (.backup).",
+  },
+];
+
+const faqs = [
+  {
+    q: "Apakah KarcisMu membutuhkan koneksi internet?",
+    a: "Tidak. Penerbitan nomor seri, cetak karcis thermal, validasi QR di gate, rekap shift, laporan, hingga sinkronisasi antar-HP via BLE semuanya berjalan 100% offline.",
+  },
+  {
+    q: "Berapa biayanya dan apakah ada iklan?",
+    a: "Gratis untuk versi 1, tanpa iklan dan tanpa biaya langganan. Seluruh data operasional tersimpan lokal di perangkat Anda sendiri.",
+  },
+  {
+    q: "Bisakah dipakai lebih dari satu HP di lokasi yang sama?",
+    a: "Bisa. Fitur Sinkronisasi BLE menukar data delta tiket dua arah antar-HP Android dengan kunci lokasi yang sama langsung lewat Bluetooth Low Energy tanpa internet.",
+  },
+  {
+    q: "Apakah wajib memakai printer thermal Bluetooth?",
+    a: "Printer thermal Bluetooth (58 mm atau 80 mm berstandar ESC/POS) direkomendasikan untuk karcis fisik di loket, namun karcis dan laporan juga dapat dibagikan sebagai PDF.",
+  },
+  {
+    q: "Bagaimana jika ada karcis yang salah cetak atau batal?",
+    a: "Tidak ada penghapusan permanen. Petugas bisa melakukan cetak ulang berlabel [CETAK ULANG ke-N] atau void dengan alasan wajib, dan keduanya tercatat di log audit.",
   },
 ];
 ---
 
 <BaseLayout
   title="KarcisMu — Aplikasi Cetak & Validasi Tiket Masuk Resmi Offline"
-  description={karcismuTagline}
+  description="Aplikasi cetak & validasi tiket masuk resmi Android 100% offline-first untuk wisata, BUMDes, wahana, kolam renang, dan pos retribusi."
 >
   <script type="application/ld+json" set:html={JSON.stringify(softwareLd)} />
   <article class="@container">
-    <header class="max-w-[68ch]">
-      <div class="flex items-center gap-4">
-        <Image
-          src={logo}
-          alt="Logo KarcisMu"
-          width={64}
-          height={64}
-          class="rounded-2xl border border-border-subtle bg-surface-raised p-1"
-        />
-        <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-fg-muted">
-            Android 10+ • Offline-First • Proses Rilis Google Play
-          </span>
-          <h1
-            class="mt-1 text-[clamp(2rem,4.5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em]"
+    <section class="flex flex-col gap-8 @md:flex-row @md:items-center">
+      <div class="shrink-0">
+        <div class="w-fit rounded-2xl border border-border-subtle bg-surface-raised p-3">
+          <Image
+            src={logo}
+            alt="Logo KarcisMu"
+            width={112}
+            height={112}
+            class="h-28 w-28"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <div>
+        <p class="flex items-center gap-2 text-sm font-medium text-fg">
+          <span aria-hidden="true" class="h-2 w-2 shrink-0 rounded-full bg-accent"></span>
+          Aplikasi loket &amp; tiket masuk Android · Offline-first
+        </p>
+        <h1
+          class="mt-2 text-[clamp(2.1rem,5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-balance"
+        >
+          Cetak karcis resmi yang jalan tanpa sinyal
+        </h1>
+        <p class="mt-3 text-[clamp(1.1rem,1.7vw,1.3rem)] font-medium text-accent">
+          {karcismuTagline}
+        </p>
+        <p class="mt-4 max-w-[58ch] text-[clamp(1.02rem,1.5vw,1.15rem)] leading-relaxed text-fg-muted">
+          Terbitkan tiket masuk dengan nomor seri harian otomatis, rincian pajak &amp; asuransi yang
+          jelas, cetak thermal 58/80 mm, serta rekap shift siap setor — tanpa server dan tanpa biaya
+          langganan.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={karcismuDownloadUrl}
+            rel="noopener"
+            target="_blank"
+            class="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 text-[15px] font-medium text-surface transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            KarcisMu
-          </h1>
+            Download di Google Play
+          </a>
+          <a
+            href="#cara-kerja"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-border-control px-5 text-[15px] text-fg transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Lihat cara kerjanya
+          </a>
         </div>
-      </div>
-
-      <p class="mt-5 text-lg leading-relaxed text-fg-muted">
-        {karcismuTagline}
-      </p>
-
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="/karcismu/kebijakan-privasi/"
-          class="inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-surface transition-opacity duration-150 hover:opacity-90"
-        >
-          Kebijakan Privasi
-        </a>
-        <a
-          href="/karcismu/syarat-dan-ketentuan/"
-          class="inline-flex min-h-11 items-center rounded-md border border-border-control px-5 py-2.5 text-sm font-medium text-fg transition-colors duration-150 hover:border-accent hover:text-accent"
-        >
-          Syarat dan Ketentuan
-        </a>
-      </div>
-    </header>
-
-    <section class="mt-12 grid gap-8 @md:grid-cols-2">
-      <div>
-        <h2 class="text-xl font-semibold">Cocok Untuk Lokasi</h2>
-        <ul class="mt-4 space-y-2.5 text-fg-muted">
-          {
-            cocokUntuk.map((item) => (
-              <li class="relative pl-4 leading-relaxed">
-                <span
-                  aria-hidden="true"
-                  class="absolute left-0 top-[0.65em] h-1.5 w-1.5 rounded-full bg-accent"
-                />
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="text-xl font-semibold">Fitur Utama</h2>
-        <div class="mt-4 space-y-4">
-          {
-            fiturUtama.map((f) => (
-              <div class="rounded-xl border border-border-subtle bg-surface-raised p-4">
-                <h3 class="font-medium text-fg">{f.title}</h3>
-                <p class="mt-1 text-sm leading-relaxed text-fg-muted">{f.body}</p>
-              </div>
-            ))
-          }
-        </div>
+        <p class="mt-2.5 text-xs text-fg-muted">Gratis (v1) · Tanpa iklan · Android 10+</p>
       </div>
     </section>
 
-    <section class="mt-12">
-      <h2 class="text-xl font-semibold">Tampilan Aplikasi</h2>
-      <div class="mt-4 grid gap-6 @sm:grid-cols-2">
+    <section aria-labelledby="cocok" class="mt-16">
+      <h2 id="cocok" class="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.01em]">
+        Cocok untuk siapa?
+      </h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-fg-muted">
+        Dirancang untuk pengelola tiket masuk yang butuh pencatatan rapi meski di lokasi minim sinyal.
+      </p>
+      <ul class="mt-6 grid gap-3 @sm:grid-cols-2">
         {
-          screens.map((s) => (
-            <figure class="overflow-hidden rounded-xl border border-border-subtle bg-surface-raised p-3">
-              <Image
-                src={s.image}
-                alt={s.alt}
-                class="mx-auto max-h-[460px] w-auto rounded-lg"
-              />
-              <figcaption class="mt-2.5 text-center text-xs text-fg-muted">
-                {s.caption}
-              </figcaption>
-            </figure>
+          cocokUntuk.map((item) => (
+            <li class="flex items-start gap-3 rounded-card border border-border-subtle bg-surface-raised px-5 py-4 text-[15px] leading-relaxed">
+              <span aria-hidden="true" class="shrink-0 font-semibold text-accent">
+                ✓
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="cara-kerja-heading" id="cara-kerja" class="mt-16 scroll-mt-24">
+      <h2
+        id="cara-kerja-heading"
+        class="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.01em]"
+      >
+        Dari loket hingga berita acara setor
+      </h2>
+      <p class="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-fg-muted">
+        Alur dibuat ringkas agar petugas baru bisa langsung melayani antrean tanpa pelatihan panjang.
+      </p>
+      <ol class="mt-6 grid gap-6 @sm:grid-cols-2">
+        {
+          langkah.map((step, index) => (
+            <li class="rounded-card border border-border-subtle bg-surface-raised p-4">
+              <div class="overflow-hidden rounded-lg border border-border-subtle bg-surface">
+                <Image
+                  src={step.image}
+                  alt={step.alt}
+                  class="mx-auto max-h-[380px] w-auto"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="mt-4 flex items-center gap-2 text-lg font-semibold">
+                <span
+                  aria-hidden="true"
+                  class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-surface"
+                >
+                  {index + 1}
+                </span>
+                {step.title}
+              </h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-fg-muted">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-4 text-xs text-fg-muted">
+        Data pada tangkapan layar adalah data contoh untuk keperluan demo.
+      </p>
+    </section>
+
+    <section aria-labelledby="manfaat" class="mt-16">
+      <h2 id="manfaat" class="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.01em]">
+        Yang Anda dapatkan
+      </h2>
+      <ul class="mt-6 grid gap-4 @sm:grid-cols-2">
+        {
+          manfaat.map((item) => (
+            <li class="rounded-card border border-border-subtle bg-surface-raised p-5">
+              <h3 class="text-lg font-semibold">{item.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-fg-muted">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="harga" class="mt-16">
+      <div class="rounded-card border border-border-subtle bg-surface-raised p-6">
+        <h2 id="harga" class="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.01em]">
+          Rp0. Tanpa langganan.
+        </h2>
+        <p class="mt-3 max-w-[62ch] leading-relaxed text-fg-muted">
+          Gratis untuk versi 1, tanpa iklan, tanpa akun cloud, dan tidak ada server pengembang yang
+          menerima data transaksi Anda.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-fg-muted">
+          Transparan soal batasannya: kompatibilitas cetak thermal bergantung pada standar ESC/POS
+          Bluetooth perangkat Anda, serta seluruh database dan file <code>.backup</code> tersimpan
+          lokal — lakukan backup berkala sebelum mengganti HP. Detailnya di{" "}
+          <a
+            href="/karcismu/syarat-dan-ketentuan/"
+            class="text-accent underline-offset-4 hover:underline"
+          >
+            Syarat dan Ketentuan
+          </a>
+          .
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq" class="mt-16">
+      <h2 id="faq" class="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.01em]">
+        Tanya jawab
+      </h2>
+      <div class="mt-6 divide-y divide-border-subtle border-y border-border-subtle">
+        {
+          faqs.map((item) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[15px] font-medium leading-snug [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span
+                  aria-hidden="true"
+                  class="shrink-0 text-fg-muted transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  >
+                    <path d="M7 1v12M1 7h12" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-fg-muted">{item.a}</p>
+            </details>
           ))
         }
       </div>
     </section>
 
-    <footer class="mt-14 border-t border-border-subtle pt-6 text-sm text-fg-muted">
-      <div class="flex flex-wrap gap-x-6 gap-y-2">
+    <section aria-labelledby="rilis" class="mt-16">
+      <h2 id="rilis" class="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.01em]">
+        Mulai pakai sekarang
+      </h2>
+      <p class="mt-3 max-w-[62ch] leading-relaxed text-fg-muted">
+        Pasang KarcisMu di perangkat Android Anda melalui Google Play, atau hubungi lewat email bila
+        ada pertanyaan seputar penggunaan di lokasi wisata Anda.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
         <a
-          href="/karcismu/kebijakan-privasi/"
-          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+          href={karcismuDownloadUrl}
+          rel="noopener"
+          target="_blank"
+          class="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 text-[15px] font-medium text-surface transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Kebijakan Privasi
-        </a>
-        <a
-          href="/karcismu/syarat-dan-ketentuan/"
-          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
-        >
-          Syarat dan Ketentuan
+          Download di Google Play
         </a>
         <a
           href={`mailto:${email}`}
-          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+          class="inline-flex min-h-11 items-center justify-center rounded-md border border-border-control px-5 text-[15px] text-fg transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Kontak: {email}
+          {email}
         </a>
       </div>
-    </footer>
+      <p class="mt-6 text-sm text-fg-muted">
+        Dokumen legal:{" "}
+        <a
+          href="/karcismu/syarat-dan-ketentuan/"
+          class="text-accent underline-offset-4 hover:underline"
+        >
+          Syarat dan Ketentuan
+        </a>{" "}
+        ·{" "}
+        <a
+          href="/karcismu/kebijakan-privasi/"
+          class="text-accent underline-offset-4 hover:underline"
+        >
+          Kebijakan Privasi
+        </a>
+      </p>
+    </section>
   </article>
 </BaseLayout>
