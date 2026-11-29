@@ -1,0 +1,204 @@
+---
+import { Image } from "astro:assets";
+import screenPrinter from "../../assets/karcismu/02-printer.png";
+import screenLoket from "../../assets/karcismu/03-loket.png";
+import screenRiwayat from "../../assets/karcismu/04-riwayat.png";
+import screenLaporan from "../../assets/karcismu/05-laporan.png";
+import logo from "../../assets/karcismu/logo.png";
+import { karcismuTagline } from "../../data/products.ts";
+import { profile } from "../../data/profile.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const email = profile.contacts.email;
+
+const softwareLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "KarcisMu",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Android",
+  inLanguage: "id",
+  description:
+    "Aplikasi cetak dan validasi tiket masuk resmi Android 100% offline-first untuk destinasi wisata, BUMDes, wahana, kolam renang, dan pos retribusi.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "IDR",
+  },
+  author: { "@type": "Person", name: profile.name, url: profile.site },
+};
+
+const cocokUntuk = [
+  "Destinasi wisata desa (BUMDes / Pokdarwis)",
+  "Kolam renang, taman rekreasi, dan wahana",
+  "Pos retribusi daerah dan parkir wisata",
+  "Event lokal dan museum",
+];
+
+const fiturUtama = [
+  {
+    title: "Nomor Seri Resmi & Reset Harian",
+    body: "Format seri {KODE_LOKET}-{YYMMDD}-{0001} terbit berurutan secara atomik dan reset otomatis tiap ganti hari tanpa duplikasi.",
+  },
+  {
+    title: "Komponen Tarif Resmi",
+    body: "Pisahkan Harga Pokok, Pajak/Retribusi (%), dan Asuransi/Jasa (Rp) beserta dukungan tarif Weekday/Weekend serta kuota harian opsional.",
+  },
+  {
+    title: "Cetak Thermal 58mm/80mm & QR HMAC-SHA256",
+    body: "Cetak karcis cepat via Bluetooth ESC/POS lengkap dengan Tanggal Berlaku, rincian tarif, dan QR bertanda tangan kriptografis HMAC-SHA256.",
+  },
+  {
+    title: "Shift, Berita Acara & Sinkronisasi BLE",
+    body: "Rekap seri awal–akhir, void terkontrol dengan log audit, ekspor Excel (.xlsx) / PDF siap setor, serta pertukaran delta tiket antar-HP lewat BLE tanpa internet.",
+  },
+];
+
+const screens = [
+  {
+    image: screenLoket,
+    alt: "Layar Loket Penjualan KarcisMu: kartu tiket Dewasa (DWS) Rp 10.000 dengan mode tarif Weekend aktif.",
+    caption: "Loket Penjualan: pilih jenis tiket & cetak cepat",
+  },
+  {
+    image: screenRiwayat,
+    alt: "Layar Riwayat Karcis KarcisMu menampilkan nomor seri KRC-261129-0001 sampai KRC-261129-0007 dan filter status Semua, Aktif, Terpakai, Void.",
+    caption: "Riwayat Karcis: telusuri seri, status, reprint & void",
+  },
+  {
+    image: screenLaporan,
+    alt: "Layar Laporan Resmi KarcisMu menampilkan rekap Karcis Terbit, Karcis Void, Pokok Tiket, Pajak/Retribusi, Asuransi/Jasa, serta tombol Excel dan Bagikan PDF.",
+    caption: "Laporan Resmi: rekap komponen tarif & ekspor Excel/PDF",
+  },
+  {
+    image: screenPrinter,
+    alt: "Layar Pengaturan Printer Thermal Bluetooth KarcisMu dengan pilihan kertas 58 mm dan 80 mm serta tombol Test Cetak Printer.",
+    caption: "Pengaturan Printer: koneksi Bluetooth 58 mm / 80 mm",
+  },
+];
+---
+
+<BaseLayout
+  title="KarcisMu — Aplikasi Cetak & Validasi Tiket Masuk Resmi Offline"
+  description={karcismuTagline}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(softwareLd)} />
+  <article class="@container">
+    <header class="max-w-[68ch]">
+      <div class="flex items-center gap-4">
+        <Image
+          src={logo}
+          alt="Logo KarcisMu"
+          width={64}
+          height={64}
+          class="rounded-2xl border border-border-subtle bg-surface-raised p-1"
+        />
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-fg-muted">
+            Android 10+ • Offline-First • Proses Rilis Google Play
+          </span>
+          <h1
+            class="mt-1 text-[clamp(2rem,4.5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.02em]"
+          >
+            KarcisMu
+          </h1>
+        </div>
+      </div>
+
+      <p class="mt-5 text-lg leading-relaxed text-fg-muted">
+        {karcismuTagline}
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="/karcismu/kebijakan-privasi/"
+          class="inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-surface transition-opacity duration-150 hover:opacity-90"
+        >
+          Kebijakan Privasi
+        </a>
+        <a
+          href="/karcismu/syarat-dan-ketentuan/"
+          class="inline-flex min-h-11 items-center rounded-md border border-border-control px-5 py-2.5 text-sm font-medium text-fg transition-colors duration-150 hover:border-accent hover:text-accent"
+        >
+          Syarat dan Ketentuan
+        </a>
+      </div>
+    </header>
+
+    <section class="mt-12 grid gap-8 @md:grid-cols-2">
+      <div>
+        <h2 class="text-xl font-semibold">Cocok Untuk Lokasi</h2>
+        <ul class="mt-4 space-y-2.5 text-fg-muted">
+          {
+            cocokUntuk.map((item) => (
+              <li class="relative pl-4 leading-relaxed">
+                <span
+                  aria-hidden="true"
+                  class="absolute left-0 top-[0.65em] h-1.5 w-1.5 rounded-full bg-accent"
+                />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-semibold">Fitur Utama</h2>
+        <div class="mt-4 space-y-4">
+          {
+            fiturUtama.map((f) => (
+              <div class="rounded-xl border border-border-subtle bg-surface-raised p-4">
+                <h3 class="font-medium text-fg">{f.title}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-fg-muted">{f.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-xl font-semibold">Tampilan Aplikasi</h2>
+      <div class="mt-4 grid gap-6 @sm:grid-cols-2">
+        {
+          screens.map((s) => (
+            <figure class="overflow-hidden rounded-xl border border-border-subtle bg-surface-raised p-3">
+              <Image
+                src={s.image}
+                alt={s.alt}
+                class="mx-auto max-h-[460px] w-auto rounded-lg"
+              />
+              <figcaption class="mt-2.5 text-center text-xs text-fg-muted">
+                {s.caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <footer class="mt-14 border-t border-border-subtle pt-6 text-sm text-fg-muted">
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <a
+          href="/karcismu/kebijakan-privasi/"
+          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+        >
+          Kebijakan Privasi
+        </a>
+        <a
+          href="/karcismu/syarat-dan-ketentuan/"
+          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+        >
+          Syarat dan Ketentuan
+        </a>
+        <a
+          href={`mailto:${email}`}
+          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+        >
+          Kontak: {email}
+        </a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+import { profile } from "../../data/profile.ts";
+import KarcismuLegalLayout from "../../layouts/KarcismuLegalLayout.astro";
+
+const email = profile.contacts.email;
+---
+
+<KarcismuLegalLayout
+  title="Syarat dan Ketentuan KarcisMu"
+  description="Syarat dan ketentuan serta penafian penggunaan aplikasi tiket masuk Android KarcisMu."
+  updated="29 November 2026"
+>
+  <p>
+    Dokumen ini mengatur syarat, ketentuan, dan batasan tanggung jawab penggunaan aplikasi{" "}
+    <strong>KarcisMu</strong>. Dengan memasang dan menggunakan aplikasi, pengguna dianggap telah
+    membaca dan menyetujui ketentuan berikut.
+  </p>
+
+  <h2>1. Lisensi &amp; Penggunaan</h2>
+
+  <p>
+    <strong>KarcisMu</strong> disediakan secara gratis (v1) sebagai perangkat lunak{" "}
+    <em>proprietary / closed source</em> untuk keperluan penerbitan karcis resmi, pencetakan thermal,
+    dan validasi tiket masuk di lokasi wisata, BUMDes, wahana, event, maupun pos retribusi.
+    Pengguna dilarang mendekompilasi, memodifikasi biner, atau mendistribusikan ulang aplikasi tanpa
+    izin pengembang.
+  </p>
+
+  <h2>2. Kondisi "Sebagaimana Adanya"</h2>
+
+  <p>
+    Aplikasi disediakan <strong>"sebagaimana adanya"</strong> (<em>as-is</em>) tanpa jaminan apa pun,
+    baik tersurat maupun tersirat, termasuk kesesuaian untuk kebutuhan regulasi atau perpajakan
+    daerah tertentu. Pengelola lokasi bertanggung jawab memastikan konfigurasi tarif, pajak/retribusi,
+    dan prosedur setoran sesuai aturan instansi masing-masing.
+  </p>
+
+  <h2>3. Tanggung Jawab Data &amp; Backup</h2>
+
+  <p>
+    Seluruh data transaksi, nomor seri karcis, dan laporan disimpan <strong>lokal di perangkat
+    pengguna</strong>. Pengembang tidak menyimpan salinan data pengguna. Pengguna bertanggung jawab
+    penuh melakukan backup berkala menggunakan fitur Backup Lokal (<code>.backup</code>) atau
+    ekspor laporan Excel/PDF sebelum mengganti perangkat atau menghapus aplikasi.
+  </p>
+
+  <h2>4. Perangkat Keras Pendukung</h2>
+
+  <p>
+    Kompatibilitas cetak thermal Bluetooth (58mm/80mm) dan sinkronisasi BLE bergantung pada
+    dukungan standar ESC/POS serta perangkat keras Bluetooth pada masing-masing HP dan printer.
+  </p>
+
+  <h2>5. Kontak</h2>
+
+  <p>
+    Pertanyaan atau masukan dapat dikirimkan ke <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+</KarcismuLegalLayout>

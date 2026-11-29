@@ -25,6 +25,10 @@ export const dotkasirTagline = "Jualan rapi, usaha tenang";
 export const dotkasirDownloadUrl =
   "https://play.google.com/store/apps/details?id=id.ajikamaludin.intikasir";
 
+/** Tagline resmi — sumber: tikmu/lib/core/constants/app_brand.dart (KarcisMu). */
+export const karcismuTagline =
+  "Cetak karcis resmi secepat kasir, terlacak seri demi seri, aman tanpa sinyal.";
+
 /**
  * Produk = sesuatu yang dipakai orang lain secara nyata.
  * Project/demo yang bukan produk masuk ke `src/content/projects/`.
@@ -55,6 +59,27 @@ export const products: Product[] = [
       { label: "Download di Google Play", url: dotkasirDownloadUrl },
     ],
     stack: ["Flutter", "Dart", "SQLite"],
+  },
+  {
+    slug: "karcismu",
+    name: "KarcisMu",
+    tagline: karcismuTagline,
+    status: "beta",
+    description:
+      "Aplikasi cetak & validasi tiket masuk resmi untuk destinasi wisata, BUMDes, wahana, " +
+      "kolam renang, dan pos retribusi. 100% offline-first dengan nomor seri harian otomatis, " +
+      "cetak thermal Bluetooth 58/80mm, QR HMAC-SHA256, dan sinkronisasi BLE antar-HP. " +
+      "Saat ini dalam proses rilis di Google Play.",
+    features: [
+      "Penomoran seri harian otomatis & reset tiap hari tanpa duplikasi",
+      "Pemisahan komponen tarif: Harga Pokok + Pajak/Retribusi (%) + Asuransi/Jasa",
+      "Cetak karcis thermal Bluetooth 58mm & 80mm + QR HMAC-SHA256",
+      "Manajemen shift loket dengan rekap seri awal–akhir & Berita Acara Setoran",
+      "Gate Scanner opsional (same-day re-entry & single-entry) + BLE Sync antar-HP",
+      "Laporan resmi & ekspor Excel (.xlsx) / PDF + Backup lokal (.backup)",
+    ],
+    links: [{ label: "Kenali KarcisMu", url: "/karcismu/" }],
+    stack: ["Flutter", "Dart", "SQLite", "BLE"],
   },
   {
     slug: "kasiraja",

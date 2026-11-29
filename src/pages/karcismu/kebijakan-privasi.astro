@@ -1,0 +1,107 @@
+---
+import { profile } from "../../data/profile.ts";
+import KarcismuLegalLayout from "../../layouts/KarcismuLegalLayout.astro";
+
+const email = profile.contacts.email;
+---
+
+<KarcismuLegalLayout
+  title="Kebijakan Privasi KarcisMu"
+  description="Kebijakan privasi aplikasi tiket masuk & loket Android KarcisMu: 100% offline-first, data tersimpan lokal di perangkat, tanpa server pengembang, tanpa iklan, dan sinkronisasi BLE langsung antar-perangkat milik lokasi yang sama."
+  updated="29 November 2026"
+>
+  <p>
+    Kebijakan ini menjelaskan bagaimana aplikasi <strong>KarcisMu</strong> menangani data pengguna.
+    KarcisMu adalah aplikasi Android <em>offline-first</em> untuk penerbitan, pencetakan thermal,
+    dan validasi tiket masuk resmi (destinasi wisata, BUMDes, wahana, kolam renang, parkir wisata,
+    serta pos retribusi).
+  </p>
+
+  <h2>1. Ringkasan</h2>
+
+  <ul>
+    <li>
+      KarcisMu berjalan <strong>100% offline-first</strong>, <strong>tidak memiliki server backend
+      pengembang</strong>, dan <strong>tidak mengirim data transaksi atau pengunjung ke pengembang</strong>.
+    </li>
+    <li>Seluruh data operasional disimpan <strong>lokal di database SQLite perangkat pengguna</strong>.</li>
+    <li>Tidak ada akun KarcisMu, tidak ada iklan, dan tidak ada pelacakan aktivitas pengguna.</li>
+    <li>
+      Sinkronisasi antar-HP menggunakan <strong>Bluetooth Low Energy (BLE)</strong> secara langsung
+      antar-perangkat milik lokasi yang sama tanpa melewati internet.
+    </li>
+    <li>
+      File backup (<code>.backup</code>) dibuat secara manual oleh pengguna dan disimpan di
+      penyimpanan yang dipilih pengguna sendiri.
+    </li>
+  </ul>
+
+  <h2>2. Data yang Disimpan di Perangkat</h2>
+
+  <p>Data berikut dibuat dan dikelola oleh pengelola atau petugas di perangkatnya sendiri:</p>
+
+  <ul>
+    <li>
+      Profil tempat wisata/lokasi kunjungan (nama lokasi, kategori, alamat, telepon, kode loket,
+      logo, dan gambar QRIS statis)
+    </li>
+    <li>Master jenis tiket dan komponen tarif (harga pokok, pajak/retribusi, asuransi/jasa)</li>
+    <li>Daftar nama petugas loket, data buka/tutup shift, dan berita acara setoran</li>
+    <li>
+      Transaksi loket, nomor seri karcis, kode QR HMAC-SHA256, status validasi gate, dan log audit
+      (reprint/void)
+    </li>
+    <li>Antrean sinkronisasi BLE dan pengaturan printer thermal Bluetooth</li>
+    <li>Hash PIN Admin lokal, jika pengelola mengaktifkan kunci PIN aplikasi</li>
+  </ul>
+
+  <h2>3. Penggunaan Izin Perangkat (Android Permissions)</h2>
+
+  <ul>
+    <li>
+      <strong>Kamera (<code>CAMERA</code>):</strong> hanya digunakan ketika petugas membuka fitur
+      opsional <em>Gate Scanner</em> untuk memindai kode QR pada karcis pengunjung. Aplikasi tidak
+      mengambil, merekam, atau mengunggah foto/video ke mana pun.
+    </li>
+    <li>
+      <strong>Bluetooth &amp; Perangkat Terdekat (<code>BLUETOOTH</code>,
+      <code>BLUETOOTH_ADMIN</code>, <code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>,
+      <code>BLUETOOTH_ADVERTISE</code>):</strong> digunakan untuk menghubungkan printer thermal
+      Bluetooth (58mm/80mm) serta menemukan dan bertukar data delta tiket antar-HP KarcisMu di
+      lokasi yang sama via BLE.
+    </li>
+    <li>
+      <strong>Lokasi (<code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code>
+      pada Android 10–11):</strong> hanya diperlukan oleh sistem Android versi lama sebagai syarat
+      pemindaian Bluetooth/BLE. Aplikasi tidak melacak atau menyimpan lokasi GPS pengguna.
+    </li>
+    <li>
+      <strong>Jaringan (<code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>):</strong>
+      dideklarasikan pada manifest aplikasi, namun operasional loket, cetak, validasi QR, laporan,
+      dan sinkronisasi BLE berjalan offline tanpa mengirim data transaksi ke server pengembang.
+    </li>
+  </ul>
+
+  <h2>4. Berbagi Data ke Pihak Ketiga</h2>
+
+  <p>
+    KarcisMu <strong>tidak menjual, menyewakan, atau membagikan</strong> data pengguna kepada pihak
+    ketiga mana pun. Ekspor laporan Excel (<code>.xlsx</code>), PDF, atau file <code>.backup</code>
+    hanya dilakukan atas perintah langsung pengguna melalui fitur bagikan/simpan sistem Android.
+  </p>
+
+  <h2>5. Retensi &amp; Penghapusan Data</h2>
+
+  <p>
+    Karena seluruh data berada di perangkat pengguna, pengguna memiliki kendali penuh untuk
+    menghapus data kapan saja melalui pengaturan aplikasi Android (hapus data) atau dengan
+    menghapus (<em>uninstall</em>) aplikasi dari perangkat.
+  </p>
+
+  <h2>6. Kontak Pengembang</h2>
+
+  <p>
+    Pertanyaan terkait kebijakan privasi KarcisMu dapat dikirimkan melalui email ke{" "}
+    <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+</KarcismuLegalLayout>
