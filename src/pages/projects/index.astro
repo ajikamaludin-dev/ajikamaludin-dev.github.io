@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import Pagination from "../../components/islands/Pagination.astro";
 import { profile } from "../../data/profile.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
@@ -53,7 +54,8 @@ const fmt = (d: Date) =>
         </p>
       </div>
     ) : (
-  <ol class="mt-14 space-y-12">
+      <>
+        <ol id="projects-list" class="mt-14 space-y-12">
     {
       projects.map((project) => (
         <li class="grid grid-cols-1 gap-6 border-t border-border-subtle pt-8 sm:grid-cols-12 sm:items-start">
@@ -125,7 +127,9 @@ const fmt = (d: Date) =>
         </li>
       ))
     }
-  </ol>
+        </ol>
+        <Pagination targetId="projects-list" perPage={15} label="Paginasi proyek" />
+      </>
   )
   }
 </BaseLayout>

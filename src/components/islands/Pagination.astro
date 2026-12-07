@@ -1,0 +1,175 @@
+---
+/**
+ * Paginasi lokal (client-side) untuk daftar statis.
+ *
+ * Semua item tetap di-render statis di HTML; skrip ini membagi item `<li>`
+ * berdasarkan `perPage` dan menyinkronkan halaman aktif ke query `?page=N`.
+ * Jika JS nonaktif atau total halaman <= 1, kontrol paginasi tetap tersembunyi.
+ */
+interface Props {
+  targetId: string;
+  perPage?: number;
+  label?: string;
+}
+
+const { targetId, perPage = 15, label = "Paginasi" } = Astro.props;
+---
+
+<nav
+  data-pagination-root
+  data-target-id={targetId}
+  data-per-page={String(perPage)}
+  aria-label={label}
+  hidden
+  class="mt-12 flex flex-col gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center sm:justify-between"
+>
+  <p data-pagination-status role="status" aria-live="polite" class="font-mono text-xs text-fg-muted"></p>
+  <div data-pagination-controls class="flex flex-wrap items-center gap-2"></div>
+</nav>
+
+<script>
+  function getPageRange(current: number, total: number): Array<number | "ellipsis"> {
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const pages: Array<number | "ellipsis"> = [1];
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+    if (start > 2) pages.push("ellipsis");
+    for (let p = start; p <= end; p++) pages.push(p);
+    if (end < total - 1) pages.push("ellipsis");
+    pages.push(total);
+    return pages;
+  }
+
+  function initPagination(nav: HTMLElement) {
+    const targetId = nav.dataset.targetId;
+    const perPage = Math.max(1, Number(nav.dataset.perPage ?? "15") || 15);
+    if (!targetId) return;
+
+    const list = document.getElementById(targetId);
+    if (!list) return;
+
+    const items = Array.from(list.children).filter(
+      (el): el is HTMLElement => el.tagName === "LI",
+    );
+    const totalPages = Math.ceil(items.length / perPage);
+    if (totalPages <= 1) return;
+
+    const statusEl = nav.querySelector<HTMLElement>("[data-pagination-status]");
+    const controlsEl = nav.querySelector<HTMLElement>("[data-pagination-controls]");
+    if (!statusEl || !controlsEl) return;
+
+    nav.hidden = false;
+
+    const clampPage = (raw: number) => Math.min(totalPages, Math.max(1, raw));
+
+    const readPageFromUrl = () => {
+      const param = new URLSearchParams(window.location.search).get("page");
+      const parsed = Number.parseInt(param ?? "1", 10);
+      return Number.isNaN(parsed) ? 1 : clampPage(parsed);
+    };
+
+    const btnBase =
+      "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+    const createButton = (
+      text: string,
+      targetPage: number,
+      options: { active?: boolean; disabled?: boolean; ariaLabel?: string } = {},
+    ) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = text;
+      if (options.ariaLabel) btn.setAttribute("aria-label", options.ariaLabel);
+
+      if (options.active) {
+        btn.setAttribute("aria-current", "page");
+        btn.className = `${btnBase} border-accent bg-accent text-surface`;
+      } else if (options.disabled) {
+        btn.disabled = true;
+        btn.className = `${btnBase} cursor-not-allowed border-border-subtle bg-surface text-fg-muted opacity-50`;
+      } else {
+        btn.className = `${btnBase} cursor-pointer border-border-control bg-surface text-fg hover:border-accent hover:text-accent`;
+        btn.addEventListener("click", () => {
+          renderPage(targetPage, { updateUrl: true, scrollToList: true });
+        });
+      }
+      return btn;
+    };
+
+    const renderPage = (
+      page: number,
+      opts: { updateUrl?: boolean; scrollToList?: boolean } = {},
+    ) => {
+      const current = clampPage(page);
+      const start = (current - 1) * perPage;
+      const end = start + perPage;
+
+      items.forEach((item, index) => {
+        item.hidden = index < start || index >= end;
+      });
+
+      const shownEnd = Math.min(end, items.length);
+      statusEl.textContent = `Menampilkan ${start + 1}–${shownEnd} dari ${items.length} · Halaman ${current}/${totalPages}`;
+
+      controlsEl.replaceChildren();
+
+      controlsEl.appendChild(
+        createButton("Sebelumnya", current - 1, {
+          disabled: current <= 1,
+          ariaLabel: "Halaman sebelumnya",
+        }),
+      );
+
+      for (const entry of getPageRange(current, totalPages)) {
+        if (entry === "ellipsis") {
+          const span = document.createElement("span");
+          span.textContent = "…";
+          span.setAttribute("aria-hidden", "true");
+          span.className = "inline-flex min-h-11 items-center px-1 text-sm text-fg-muted";
+          controlsEl.appendChild(span);
+        } else {
+          controlsEl.appendChild(
+            createButton(String(entry), entry, {
+              active: entry === current,
+              ariaLabel: `Halaman ${entry}`,
+            }),
+          );
+        }
+      }
+
+      controlsEl.appendChild(
+        createButton("Berikutnya", current + 1, {
+          disabled: current >= totalPages,
+          ariaLabel: "Halaman berikutnya",
+        }),
+      );
+
+      if (opts.updateUrl) {
+        const url = new URL(window.location.href);
+        if (current === 1) {
+          url.searchParams.delete("page");
+        } else {
+          url.searchParams.set("page", String(current));
+        }
+        window.history.pushState({ page: current }, "", url);
+      }
+
+      if (opts.scrollToList) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        list.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
+    };
+
+    window.addEventListener("popstate", () => {
+      renderPage(readPageFromUrl());
+    });
+
+    renderPage(readPageFromUrl());
+  }
+
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-pagination-root]")) {
+    initPagination(nav);
+  }
+</script>
