@@ -12,6 +12,9 @@ status: "live"
 demoUrl: "https://core-pos.panelawan.my.id"
 credentials: "admin@admin.com / password"
 draft: false
+featuredOnHome: true
+businessType: "Toko & Retail"
+benefit: "Stok di beberapa gudang terpantau dari satu layar — tahu barang habis sebelum kehabisan."
 cover: "../../assets/projects/core-pos.png"
 coverAlt: "Screenshot antarmuka sistem Core POS: Kasir & Inventori Multi-Gudang"
 ---

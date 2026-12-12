@@ -11,6 +11,9 @@ status: "live"
 demoUrl: "https://pgpos.panelawan.my.id"
 credentials: "admin@admin.com / password"
 draft: false
+featuredOnHome: true
+businessType: "Toko & Retail"
+benefit: "Kasir toko sekaligus pencatatan piutang pelanggan dan cetak surat jalan pengiriman."
 cover: "../../assets/projects/pg-pos.png"
 coverAlt: "Screenshot antarmuka sistem PG POS: Kasir Toko & Surat Jalan Pengiriman"
 ---

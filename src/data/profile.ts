@@ -18,9 +18,6 @@ export const profile = {
     "responsif. Ada pengalaman langsung di full-stack, cloud platform, dan Linux system " +
     "administration, dengan latar belakang network engineering, virtualization, dan praktik DevOps. " +
     "Saya rutin riset dan eksperimen teknologi baru supaya tidak tertinggal perkembangan industri.",
-  /** Deskripsi pendek untuk hero homepage — berorientasi hasil, Bahasa Indonesia. */
-  heroTagline:
-    "Membantu UMKM besar dan startup membangun aplikasi yang benar-benar dipakai — dari ide sampai rilis.",
   contacts: {
     whatsapp: "6281325307692",
     email: "aji19kamaludin@gmail.com",

@@ -12,6 +12,9 @@ repo: "https://github.com/ajikamaludin-dev/monitor-doc"
 demoUrl: "https://docmon.panelawan.my.id/"
 credentials: "admin@admin.com / password"
 draft: false
+featuredOnHome: true
+businessType: "Operasional Kantor"
+benefit: "Masa berlaku kontrak & dokumen penting terpantau otomatis dengan pengingat email."
 cover: "../../assets/projects/docmon.png"
 coverAlt: "Screenshot antarmuka sistem Docmon: Monitoring Dokumen & Reminder Email"
 ---

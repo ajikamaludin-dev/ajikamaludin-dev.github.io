@@ -12,6 +12,9 @@ repo: "https://github.com/ajikamaludin-dev/spp-paud"
 demoUrl: "https://spp-paud.ajikamaludin.id"
 credentials: "admin@admin.com / password"
 draft: false
+featuredOnHome: true
+businessType: "Sekolah & Lembaga"
+benefit: "Pembayaran SPP bulanan, uang kegiatan, dan tabungan siswa tercatat rapi tanpa buku manual."
 cover: "../../assets/projects/spp-paud.png"
 coverAlt: "Screenshot antarmuka sistem SPP PAUD: Pembayaran Sekolah & Tabungan Siswa"
 ---

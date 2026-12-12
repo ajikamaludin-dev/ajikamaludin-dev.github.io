@@ -23,6 +23,40 @@ const { Content } = await render(project);
   coverAlt={project.data.coverAlt}
 >
   {
+    (project.data.businessType || project.data.benefit) && (
+      <div class="not-prose mb-8 rounded-2xl border border-border-subtle bg-surface-raised p-5 sm:p-6">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-accent">
+          Ringkasan untuk Pemilik Usaha
+        </h2>
+        <dl class="mt-4 grid gap-4 sm:grid-cols-3">
+          {project.data.businessType && (
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-fg-muted">
+                Untuk siapa
+              </dt>
+              <dd class="mt-1 text-sm font-medium text-fg">{project.data.businessType}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-wider text-fg-muted">
+              Masalah yang diselesaikan
+            </dt>
+            <dd class="mt-1 text-sm leading-relaxed text-fg-muted">{project.data.description}</dd>
+          </div>
+          {project.data.benefit && (
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-fg-muted">
+                Hasil yang dirasakan
+              </dt>
+              <dd class="mt-1 text-sm leading-relaxed text-fg">{project.data.benefit}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    )
+  }
+
+  {
     (project.data.demoUrl || project.data.repo || project.data.credentials) && (
       <div class="not-prose mb-10 rounded-2xl border border-border-subtle bg-surface-raised p-5 sm:p-6">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-accent">

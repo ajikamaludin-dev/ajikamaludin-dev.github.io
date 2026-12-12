@@ -12,6 +12,9 @@ repo: "https://github.com/ajikamaludin-dev/laravel-tabungan"
 demoUrl: "https://tabungan-demo.panelawan.my.id"
 credentials: "admin@admin.com / password"
 draft: false
+featuredOnHome: true
+businessType: "Sekolah & Lembaga"
+benefit: "Rekap setor-tarik tabungan siswa sekolah dasar & TPA dengan cetak mutasi saldo otomatis."
 cover: "../../assets/projects/tabungan-sd.png"
 coverAlt: "Screenshot antarmuka sistem Tabungan Sekolah: Rekap Simpanan Siswa"
 ---

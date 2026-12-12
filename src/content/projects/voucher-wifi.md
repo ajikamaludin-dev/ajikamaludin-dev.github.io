@@ -12,6 +12,9 @@ repo: "https://github.com/ajikamaludin-dev/laravel-voucher-shop"
 demoUrl: "https://voucher.panelawan.my.id"
 credentials: "admin@admin.com / password"
 draft: false
+featuredOnHome: true
+businessType: "Jasa & Usaha Internet"
+benefit: "Jualan voucher WiFi & hotspot lewat HP yang siap dikemas menjadi aplikasi Android."
 cover: "../../assets/projects/voucher-wifi.png"
 coverAlt: "Screenshot antarmuka sistem Voucher WiFi Shop: Toko Voucher Internet TWA"
 ---
